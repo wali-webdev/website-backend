@@ -14,7 +14,7 @@ module.exports=async(req,res)=>{
   const headers={apikey:anon,Authorization:'Bearer '+auth,'Content-Type':'application/json'};
   const call=async(path,method='GET',body)=>{const r=await fetch(url+'/rest/v1/'+path,{method,headers:{...headers,Prefer:'return=representation'},...(body?{body:JSON.stringify(body)}:{})});const t=await r.text();if(!r.ok)throw Error(t||'Database request failed');return t?JSON.parse(t):[]};
   if(req.method==='GET'){
-   const [inquiries,services,projects,settings]=await Promise.all([
+   const [inquiries,services,projects,settings,followups,activity]=await Promise.all([
     call('wwd_inquiries?select=*&order=created_at.desc'),
     call('wwd_services?select=*&order=sort_order.asc'),
     call('wwd_projects?select=*&order=created_at.desc'),
