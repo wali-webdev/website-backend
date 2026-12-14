@@ -4,7 +4,7 @@ const slug=v=>clean(v,150).toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-
 module.exports=async(req,res)=>{
  const url=process.env.SUPABASE_URL,anon=process.env.SUPABASE_ANON_KEY,allowed=(process.env.ADMIN_EMAIL||'').toLowerCase();
  if(!url||!anon||!allowed)return res.status(503).json({error:'Admin API is not configured'});
- const auth=String(req.headers.authorization||'').replace(/^Bearer\\s+/i,'');
+ const auth=String(req.headers.authorization||'').replace(/^Bearer\s+/i,'');
  if(!auth)return res.status(401).json({error:'Unauthorized'});
  try{
   const vr=await fetch(url+'/auth/v1/user',{headers:{apikey:anon,Authorization:'Bearer '+auth}});
